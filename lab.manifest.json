@@ -1,0 +1,39 @@
+{
+  "id": "template-lab",
+  "hallTrack": "security-governance",
+  "primarySecuritySeatId": "security-reviewer",
+  "title": "Zero Trust Lab Template",
+  "domainLabel": "Template Capability",
+  "description": "Replace with a concise capability-first description of this standalone Zero Trust lab.",
+  "repo": "c2pig/0trust-lab-template",
+  "routePath": "/template-lab",
+  "apiPrefix": "/api/template-lab",
+  "standaloneUrl": "https://lab.0trust.dev/template-lab",
+  "localDevPort": 5183,
+  "archetype": "A",
+  "seats": [
+    {
+      "id": "operator",
+      "persona": "Alex Morgan",
+      "roleLabel": "Operator",
+      "appLabel": "Workload Console"
+    },
+    {
+      "id": "security-reviewer",
+      "persona": "Sam Chen",
+      "roleLabel": "Security Reviewer",
+      "appLabel": "Policy & Audit Console"
+    }
+  ],
+  "apiEndpoints": ["/api/template-lab/action"],
+  "kvPrefixes": ["lab-template:state:"],
+  "infraDependencies": [
+    "managed-infrastructure/modules/cloudflare-pages-lab",
+    "managed-infrastructure/modules/cloud-run-lab"
+  ],
+  "visibility": "private",
+  "diagrams": {
+    "localArchitectureMd": "docs/ARCHITECTURE.md",
+    "zoominSvg": "docs/diagrams/template_lab_architecture.svg"
+  }
+}
