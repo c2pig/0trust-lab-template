@@ -1,0 +1,13 @@
+name: Architecture Diagram Sync Check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  diagram-sync-check:
+    uses: c2pig/0trust.dev/.github/workflows/reusable-lab-diagram-check.yml@main

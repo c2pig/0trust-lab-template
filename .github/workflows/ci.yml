@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  ci:
+    uses: c2pig/0trust.dev/.github/workflows/reusable-lab-ci.yml@main
+    with:
+      # Enable after adding MANAGED_INFRA_READ_TOKEN secret to the new lab repo
+      run_terraform_validate: false
+    secrets:
+      MANAGED_INFRA_READ_TOKEN: ${{ secrets.MANAGED_INFRA_READ_TOKEN }}
+      NPM_PACKAGES_TOKEN: ${{ secrets.NPM_PACKAGES_TOKEN }}
