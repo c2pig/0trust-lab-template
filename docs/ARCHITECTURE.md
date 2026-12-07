@@ -26,6 +26,6 @@ flowchart LR
 3. **3-Layer Testing & Reusable Workflows (`tests/`, `.github/workflows/`)**:
    - `tests/server.test.ts` uses `@c2pig/lab-runtime/testing` (`assertFailClosedRouterSecret`, `assertHardenedJsonEndpoint`).
    - `tests/api.test.ts` tests domain route handlers against `createMockStateStore`.
-   - `.github/workflows/{ci,deploy,diagram-check}.yml` delegate to `c2pig/0trust.dev/.github/workflows/reusable-lab-*.yml@main`.
+   - `.github/workflows/{ci,deploy,diagram-check}.yml` delegate to `c2pig/0trust.dev/.github/workflows/reusable-lab-*.yml@<pinned-sha> # main (bump the SHA deliberately when 0trust.dev workflows change)`.
 4. **Terraform Infrastructure (`infra/terraform/`)**:
    - Pins `c2pig/managed-infrastructure//modules/cloudflare-pages-lab?ref=v1.1.0` and `cloud-run-lab?ref=v1.1.0` with GCS remote state (`bucket = "0trust-dev-tfstate"`).
