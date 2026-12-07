@@ -9,7 +9,7 @@ Canonical GitHub template repository for creating new standalone **Model 1** Zer
 
 - **Shared Packages (`@c2pig/*`)**: Pre-wired to consume `@c2pig/lab-contracts`, `@c2pig/lab-shell` (`LabLeaseGuard`, `RoleSwitcherBar`, `XRayTelemetryDrawer`, `LabBriefModal`, `useVerifiedUser`, `createLabViteConfig`, `@c2pig/lab-shell/styles.css`), and `@c2pig/lab-runtime` (`createBaseLabApp`, `startLabServer`, `FirestoreStateStore`/`MemoryStateStore`, OTLP middleware, `@c2pig/lab-runtime/testing`).
 - **BuildKit Secret Hygiene**: Multi-stage `Dockerfile` using `--mount=type=secret,id=npmrc,target=/root/.npmrc` so `NODE_AUTH_TOKEN` is never baked into image layers.
-- **Reusable CI/CD & Diagram Guard**: `.github/workflows/{ci,deploy,diagram-check}.yml` calling `c2pig/0trust.dev/.github/workflows/reusable-lab-*.yml@main` plus `.github/renovate.json`.
+- **Reusable CI/CD & Diagram Guard**: `.github/workflows/{ci,deploy,diagram-check}.yml` calling `c2pig/0trust.dev/.github/workflows/reusable-lab-*.yml@<pinned-sha> # main (bump the SHA deliberately when 0trust.dev workflows change)` plus `.github/renovate.json`.
 - **Immutable Terraform Stack**: `infra/terraform/` pinned to `c2pig/managed-infrastructure?ref=v1.1.0` with GCS remote state.
 
 ## Quick Start (Creating a New Lab)
