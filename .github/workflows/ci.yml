@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   ci:
-    uses: c2pig/0trust.dev/.github/workflows/reusable-lab-ci.yml@0418c77981f036ba5445a9798b20d4fdf74b48c2 # main
+    uses: c2pig/0trust.dev/.github/workflows/reusable-lab-ci.yml@04665180b5420a76229ec4f0d2a1c5e778adfd02 # main
     with:
       # Enable after adding MANAGED_INFRA_READ_TOKEN secret to the new lab repo
       run_terraform_validate: false
