@@ -48,12 +48,6 @@ variable "firestore_collection" {
   description = "Firestore Native collection name for state documents."
 }
 
-variable "lab_router_secret_id" {
-  type        = string
-  default     = "lab-router-secret"
-  description = "GCP Secret Manager secret ID for X-Lab-Router-Secret validation."
-}
-
 variable "deployer_service_account_email" {
   type        = string
   default     = ""
