@@ -29,3 +29,9 @@ flowchart LR
    - `.github/workflows/{ci,deploy,diagram-check}.yml` delegate to `c2pig/0trust.dev/.github/workflows/reusable-lab-*.yml@<pinned-sha> # main (bump the SHA deliberately when 0trust.dev workflows change)`.
 4. **Terraform Infrastructure (`infra/terraform/`)**:
    - Pins `c2pig/managed-infrastructure//modules/cloudflare-pages-lab?ref=v1.1.0` and `cloud-run-lab?ref=v1.1.0` with GCS remote state (`bucket = "0trust-dev-tfstate"`).
+
+## Router authentication and cold start
+
+Router authentication: `/api/*` accepts only calls with a valid signed `X-Lab-Router-Token` JWT (`ES256`, `https://lab.0trust.dev/.well-known/router-jwks.json`, `exp <= 60s`), checked by `@c2pig/lab-runtime` 0.4.4 or later. This replaces the shared `X-Lab-Router-Secret` mentioned above: `LAB_ROUTER_SECRET` is retired and no longer mounted.
+
+Cloud Run holds the first request after idle until `/healthz` passes; the shared Terraform module probes it every second to keep that wait short.
