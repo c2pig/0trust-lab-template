@@ -19,7 +19,7 @@ concurrency:
 jobs:
   deploy:
     # Enable after registering the new lab slug in c2pig/0trust.dev + secrets
-    if: github.repository != 'c2pig/0trust-lab-template'
+    if: github.repository != '0trust-Learn-It/0trust-lab-template'
     uses: c2pig/0trust.dev/.github/workflows/reusable-lab-deploy.yml@073d1cee8eac01c95c01bfc5e6db4bee9f36bc98 # main
     with:
       lab_slug: template-lab

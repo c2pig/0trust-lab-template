@@ -5,7 +5,7 @@
   "title": "Zero Trust Lab Template",
   "domainLabel": "Template Capability",
   "description": "Replace with a concise capability-first description of this standalone Zero Trust lab.",
-  "repo": "c2pig/0trust-lab-template",
+  "repo": "0trust-Learn-It/0trust-lab-template",
   "routePath": "/template-lab",
   "apiPrefix": "/api/template-lab",
   "standaloneUrl": "https://lab.0trust.dev/template-lab",

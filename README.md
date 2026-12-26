@@ -14,7 +14,7 @@ Canonical GitHub template repository for creating new standalone **Model 1** Zer
 
 ## Quick Start (Creating a New Lab)
 
-1. Click **Use this template → Create a new repository** on GitHub (e.g., `c2pig/0trust-lab-<slug>`).
+1. Click **Use this template → Create a new repository** on GitHub (e.g., `0trust-Learn-It/0trust-lab-<slug>`).
 2. Configure `~/.npmrc` (or export `NODE_AUTH_TOKEN`) with a GitHub PAT (`read:packages`) for `https://npm.pkg.github.com` (see [`0trust.dev/ONBOARDING.md`](https://github.com/c2pig/0trust.dev/blob/main/ONBOARDING.md)).
 3. Replace `template-lab` / `5183` / `6183` across `lab.manifest.json`, `package.json`, `vite.config.ts`, `src/`, `server/`, `tests/`, `infra/terraform/`, `.env.example`, and `.github/workflows/deploy.yml` with your assigned slug and next unused port.
 4. Register the new lab manifest in `c2pig/0trust.dev/src/contracts/labManifest.ts` (and `workers/lab-router/src/index.ts` `Env` if adding Cloud Run origin keys) and run `node scripts/validate-lab-manifests.mjs --local`.
